@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cognifyz — Frontend Tasks (Combined)</title>
+
+  <!-- Bootstrap (for Task 7 / layout components) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Fav icon -->
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container d-flex align-items-center justify-content-between">
+      <div class="brand">
+        <h1 class="logo">Cognifyz <small class="muted">Frontend Tasks</small></h1>
+      </div>
+
+      <nav class="nav-tabs" id="taskTabs" role="tablist">
+        <button class="btn btn-sm btn-outline-light me-1 active" data-target="#task1">1</button>
+        <button class="btn btn-sm btn-outline-light me-1" data-target="#task2">2</button>
+        <button class="btn btn-sm btn-outline-light me-1" data-target="#task3">3</button>
+        <button class="btn btn-sm btn-outline-light me-1" data-target="#task4">4</button>
+        <button class="btn btn-sm btn-outline-light me-1" data-target="#task5">5</button>
+        <button class="btn btn-sm btn-outline-light me-1" data-target="#task6">6</button>
+        <button class="btn btn-sm btn-outline-light me-1" data-target="#task7">7</button>
+        <button class="btn btn-sm btn-outline-light" data-target="#task8">8</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-grid" id="mainContent">
+    <!-- Overview card -->
+    <section class="overview card card-glass mb-4">
+      <div class="card-body">
+        <h2>Combined Internship Project</h2>
+        <p class="lead">This single-page project includes one section for each internship task. Use the tab buttons above to jump between labeled sections or scroll freely.</p>
+        <div class="d-flex gap-2 flex-wrap">
+          <a href="#task1" class="btn btn-primary btn-sm">Open Task 1</a>
+          <a href="#task5" class="btn btn-outline-primary btn-sm">Try API (Task 5)</a>
+          <a href="#task6" class="btn btn-warning btn-sm">Open Styled Form (Task 6)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Task 1: Basic HTML Page -->
+    <section id="task1" class="task card card-glass mb-4">
+      <div class="card-body">
+        <h3>Task 1 — Basic HTML Page <span class="badge bg-info">first-steps</span></h3>
+        <p>Create a simple structured HTML layout — headings, paragraph and image below.</p>
+        <article class="sample-page p-3 rounded">
+          <h4>Welcome to Cognifyz Frontend</h4>
+          <p>This demonstrates a basic HTML structure with semantic tags.</p>
+          <figure class="figure">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=60&auto=format&fit=crop" alt="dashboard example" class="img-fluid rounded">
+            <figcaption class="figure-caption">Example image (unsplash) — just for demonstration.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- Task 2: Styling with Inline CSS -->
+    <section id="task2" class="task card card-glass mb-4">
+      <div class="card-body">
+        <h3>Task 2 — Inline CSS Example <span class="badge bg-info">Second-steps</span></h3>
+        <p>Below is an example of inline styles (for learning only — prefer external CSS for production):</p>
+
+        <div class="p-3 rounded" style="background:linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));">
+          <h4 style="color:#6e2be8; font-size:1.25rem; margin-bottom:0.25rem">Inline-styled heading</h4>
+          <p style="color:#e6e6ef;">This paragraph uses inline CSS to change color and spacing.</p>
+          <button onclick="alert('Inline CSS Button Clicked!')" style="padding:.5rem 1rem; border-radius:8px; border:none; cursor:pointer;">
+            Inline Action
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Task 3: Responsive Design -->
+    <section id="task3" class="task card card-glass mb-4">
+      <div class="card-body">
+        <h3>Task 3 — Responsive Design <span class="badge bg-warning">Third-steps</span></h3>
+        <p>This layout responds using CSS Grid & media queries. Resize the browser or use devtools to test.</p>
+
+        <div class="responsive-demo mt-3">
+          <div class="grid-item">Grid 1</div>
+          <div class="grid-item">Grid 2</div>
+          <div class="grid-item">Grid 3</div>
+          <div class="grid-item">Grid 4</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Task 4: Interactive Button -->
+    <section id="task4" class="task card card-glass mb-4">
+      <div class="card-body">
+        <h3>Task 4 — Interactive Button (change background)</h3>
+        <p>Click the button to toggle the page background color (simple JS).</p>
+        <div class="d-flex gap-2 mt-3">
+          <button id="bgToggle" class="btn btn-neon">Toggle Background</button>
+          <button id="pulseBtn" class="btn btn-outline-light">Pulse Animation</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Task 5: API Integration -->
+    <section id="task5" class="task card card-glass mb-4">
+      <div class="card-body">
+        <h3>Task 5 — API Integration (JSONPlaceholder)</h3>
+        <p>Click Fetch Posts to get dynamic data and render it on the page.</p>
+
+        <div class="d-flex gap-2 mb-3">
+          <button id="fetchPosts" class="btn btn-primary">Fetch Posts</button>
+          <button id="clearPosts" class="btn btn-outline-secondary">Clear</button>
+        </div>
+
+        <div id="postsContainer" class="row gy-3"></div>
+      </div>
+    </section>
+
+    <!-- Task 6: Form Styling and Validation -->
+    <section id="task6" class="task card card-glass mb-4">
+      <div class="card-body">
+        <h3>Task 6 — Styled Form & Client-Side Validation</h3>
+        <p>Try submitting the form. Client-side JS validates required fields.</p>
+
+        <form id="contactForm" novalidate class="styled-form">
+          <div class="mb-3">
+            <label for="name" class="form-label">Full name</label>
+            <input id="name" class="form-control" type="text" name="name" required minlength="3" placeholder="Your full name">
+            <div class="invalid-feedback">Please enter at least 3 characters.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Email address</label>
+            <input id="email" class="form-control" type="email" name="email" required placeholder="you@domain.com">
+            <div class="invalid-feedback">Enter a valid email.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="message" class="form-label">Message</label>
+            <textarea id="message" class="form-control" name="message" rows="4" required placeholder="Short description"></textarea>
+            <div class="invalid-feedback">Write a short message.</div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success">Submit</button>
+            <button type="reset" class="btn btn-outline-light">Reset</button>
+          </div>
+          <div id="formAlert" class="mt-3" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Task 7: Component-Based Styling (Bootstrap used) -->
+    <section id="task7" class="task card card-glass mb-4">
+      <div class="card-body">
+        <h3>Task 7 — Component-Based Styling (Bootstrap)</h3>
+        <p>Refactored layout using Bootstrap components — nav, cards, grid, responsive utilities.</p>
+
+        <div class="row mt-3">
+          <div class="col-md-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h5 class="card-title">Bootstrap Card</h5>
+                <p class="card-text">Cards provide consistent structure and look.</p>
+                <a href="#task5" class="btn btn-primary btn-sm">Fetch Data</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-8">
+            <div class="card h-100">
+              <div class="card-body">
+                <h5 class="card-title">Responsive utilities</h5>
+                <p class="card-text">Use Bootstrap classes to quickly adapt layout across breakpoints.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Task 8: CSS Preprocessing intro (Sass) -->
+    <section id="task8" class="task card card-glass mb-4">
+      <div class="card-body">
+        <h3>Task 8 — Intro to CSS Preprocessing (Sass)</h3>
+        <p>This section shows how you'd use variables & nesting in Sass. Below is a CSS-variables equivalent used in <code>style.css</code>.</p>
+
+        <pre class="bg-dark p-3 text-white rounded small" style="overflow:auto;">
+// Example SCSS (Sass) snippet:
+// $primary: #6e2be8;
+// $accent: #00ffe1;
+// .btn {
+//   background: $primary;
+//   &:hover { background: darken($primary, 8%); }
+// }
+        </pre>
+
+        <p class="mt-2">In this project we used CSS custom properties (variables) for theme colors so you can edit colors in one place.</p>
+      </div>
+    </section>
+
+    <footer class="mt-4 mb-5 text-center muted">
+      <small>Made for <strong>vikesh</strong> shukla • <a href="vikeshshukla281097@gmail.com">vikeshshukla281097@gmail.com</a></small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+
+  <!-- Bootstrap JS (optional, required for some components) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
